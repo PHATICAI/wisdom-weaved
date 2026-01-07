@@ -31,6 +31,7 @@ export function Header() {
     { href: '/lyrics', label: 'Letras' },
     { href: '/contacts', label: 'Contatos' },
     { href: '/tools', label: 'Ferramentas' },
+    { href: '/profile', label: 'Perfil' },
   ] : [];
 
   return (

@@ -14,6 +14,7 @@ import Tools from "./pages/Tools";
 import Contacts from "./pages/Contacts";
 import Lyrics from "./pages/Lyrics";
 import Admin from "./pages/Admin";
+import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,6 +37,7 @@ const App = () => (
             <Route path="/contacts" element={<Contacts />} />
             <Route path="/lyrics" element={<Lyrics />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/profile" element={<Profile />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

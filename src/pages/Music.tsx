@@ -2,9 +2,10 @@ import { Layout } from '@/components/layout/Layout';
 import { useMusicStore, Song } from '@/store/musicStore';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, Radio, Music as MusicIcon, ExternalLink, Info } from 'lucide-react';
+import { Play, Pause, Music as MusicIcon, ExternalLink, Info } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { RadioPlayer } from '@/components/RadioPlayer';
 
 // Músicas de exemplo - para funcionar com áudio real, precisamos de URLs públicas
 const sampleSongs: Song[] = [
@@ -23,7 +24,7 @@ const categories = [
 ];
 
 export default function Music() {
-  const { currentSong, isPlaying, setCurrentSong, setIsPlaying, setQueue, toggleRadioMode, radioMode } = useMusicStore();
+  const { currentSong, isPlaying, setCurrentSong, setIsPlaying, setQueue } = useMusicStore();
 
   const playSong = (song: Song) => {
     if (!song.fileUrl) {
@@ -34,17 +35,6 @@ export default function Music() {
     setQueue(sampleSongs.filter(s => s.fileUrl));
   };
 
-  const startRadio = () => {
-    const songsWithUrl = sampleSongs.filter(s => s.fileUrl);
-    if (songsWithUrl.length === 0) return;
-    
-    const randomSong = songsWithUrl[Math.floor(Math.random() * songsWithUrl.length)];
-    setQueue(songsWithUrl);
-    setCurrentSong(randomSong);
-    setIsPlaying(true);
-    if (!radioMode) toggleRadioMode();
-  };
-
   return (
     <Layout>
       <div className="container px-4 py-8">
@@ -53,11 +43,10 @@ export default function Music() {
             <h1 className="text-2xl md:text-3xl font-bold">Biblioteca de Músicas</h1>
             <p className="text-muted-foreground">Ouça enquanto estuda a Palavra</p>
           </div>
-          <Button onClick={startRadio} className="gap-2" disabled={!sampleSongs.some(s => s.fileUrl)}>
-            <Radio className="h-4 w-4" />
-            Modo Rádio
-          </Button>
         </div>
+
+        {/* Rádio Online */}
+        <RadioPlayer />
 
         {/* Info sobre Google Drive */}
         <Alert className="mb-6">
