@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Layout } from '@/components/layout/Layout';
 import { BookOpen, Sparkles, Music, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { MessageBoard } from '@/components/MessageBoard';
 import logo from '@/assets/logo-viveras.png';
 
 const features = [
@@ -81,6 +82,9 @@ export default function Index() {
           ))}
         </div>
       </section>
+
+      {/* Message Board */}
+      <MessageBoard />
 
       <section className="container px-4 py-16 text-center">
         <h2 className="text-2xl md:text-3xl font-bold mb-4">
