@@ -17,6 +17,7 @@ export default function Auth() {
   const [isLogin, setIsLogin] = useState(searchParams.get('mode') !== 'register');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [displayName, setDisplayName] = useState('');
   const [loading, setLoading] = useState(false);
   const { signIn, signUp, isAuthenticated } = useAuth();
   const navigate = useNavigate();
@@ -43,7 +44,12 @@ export default function Auth() {
           navigate('/dashboard');
         }
       } else {
-        const { error } = await signUp(email, password);
+        if (!displayName.trim()) {
+          toast.error('Digite seu nome');
+          setLoading(false);
+          return;
+        }
+        const { error } = await signUp(email, password, displayName.trim());
         if (error) {
           if (error.message.includes('already registered')) {
             toast.error('Este email já está cadastrado');
@@ -127,6 +133,19 @@ export default function Auth() {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
+                {!isLogin && (
+                  <div className="space-y-2">
+                    <Label htmlFor="displayName">Seu Nome</Label>
+                    <Input
+                      id="displayName"
+                      type="text"
+                      placeholder="Como quer ser chamado?"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      required={!isLogin}
+                    />
+                  </div>
+                )}
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
                   <Input

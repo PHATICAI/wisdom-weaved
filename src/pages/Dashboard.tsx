@@ -3,17 +3,21 @@ import { useEffect } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserPreferences } from '@/hooks/useUserPreferences';
+import { useProfile } from '@/hooks/useProfile';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { getUserLevel, achievements } from '@/lib/achievements';
 import { getBookById } from '@/lib/bibleData';
-import { BookOpen, Flame, Trophy, Clock, ArrowRight } from 'lucide-react';
+import { BookOpen, Flame, Trophy, Clock, ArrowRight, Share2 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { ShareButtons } from '@/components/ShareButtons';
+import { SocialShare } from '@/components/SocialShare';
 
 export default function Dashboard() {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const { preferences, isLoading: prefsLoading } = useUserPreferences();
+  const { displayName } = useProfile();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -51,7 +55,7 @@ export default function Dashboard() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-2xl md:text-3xl font-bold mb-2">Bem-vindo de volta!</h1>
+          <h1 className="text-2xl md:text-3xl font-bold mb-2">Olá, {displayName}!</h1>
           <p className="text-muted-foreground">Continue sua jornada na Palavra de Deus</p>
         </motion.div>
 
@@ -140,6 +144,22 @@ export default function Dashboard() {
                 ))}
               </div>
               <p className="text-sm text-muted-foreground mt-4">Complete ações para desbloquear conquistas!</p>
+            </CardContent>
+          </Card>
+
+          <Card className="md:col-span-2">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Share2 className="h-5 w-5" />
+                Compartilhar
+              </CardTitle>
+              <CardDescription>Convide amigos para estudar a Bíblia</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <ShareButtons />
+              <SocialShare 
+                customMessage={`Estou no nível ${level.name} no Vi Verás! Já estudei ${totalXp} XP e estou em uma sequência de ${streak} dias. Venha estudar a Bíblia comigo!`}
+              />
             </CardContent>
           </Card>
         </div>
