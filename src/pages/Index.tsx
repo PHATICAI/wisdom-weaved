@@ -31,7 +31,7 @@ export default function Index() {
       }} transition={{
         duration: 0.5
       }} className="flex flex-col items-center text-center">
-          <img alt="Vi Verás" className="h-24 md:h-32 w-auto mb-6 border shadow-sm object-contain" src="/lovable-uploads/fa8a00cf-ca00-4f06-8124-145c2c02e03d.jpg" />
+          <img alt="Vi Verás" src="/lovable-uploads/fa8a00cf-ca00-4f06-8124-145c2c02e03d.jpg" className="h-24 md:h-32 w-auto mb-6 border shadow-sm object-scale-down" />
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
             Estude a Bíblia de forma{' '}
             <span className="text-primary">transformadora</span>
