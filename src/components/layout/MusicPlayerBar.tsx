@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, forwardRef } from 'react';
 import { useMusicStore } from '@/store/musicStore';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export function MusicPlayerBar() {
+export const MusicPlayerBar = forwardRef<HTMLDivElement, {}>((props, ref) => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const {
     currentSong,
@@ -88,7 +88,7 @@ export function MusicPlayerBar() {
   if (!currentSong) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+    <div ref={ref} className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <audio
         ref={audioRef}
         src={currentSong.fileUrl}
@@ -186,4 +186,6 @@ export function MusicPlayerBar() {
       </div>
     </div>
   );
-}
+});
+
+MusicPlayerBar.displayName = 'MusicPlayerBar';
