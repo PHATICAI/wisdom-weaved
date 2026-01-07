@@ -35,6 +35,36 @@ export type Database = {
         }
         Relationships: []
       }
+      contacts: {
+        Row: {
+          birthday: string | null
+          created_at: string | null
+          email: string | null
+          id: string
+          name: string
+          phone: string | null
+          user_id: string
+        }
+        Insert: {
+          birthday?: string | null
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          name: string
+          phone?: string | null
+          user_id: string
+        }
+        Update: {
+          birthday?: string | null
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          name?: string
+          phone?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       highlights: {
         Row: {
           book: string
@@ -62,6 +92,66 @@ export type Database = {
           id?: string
           user_id?: string
           verse?: number
+        }
+        Relationships: []
+      }
+      lyrics_cache: {
+        Row: {
+          artist: string | null
+          created_at: string | null
+          id: string
+          lyrics: string
+          song_title: string
+          source: string | null
+        }
+        Insert: {
+          artist?: string | null
+          created_at?: string | null
+          id?: string
+          lyrics: string
+          song_title: string
+          source?: string | null
+        }
+        Update: {
+          artist?: string | null
+          created_at?: string | null
+          id?: string
+          lyrics?: string
+          song_title?: string
+          source?: string | null
+        }
+        Relationships: []
+      }
+      message_board: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          author_name: string
+          content: string
+          created_at: string | null
+          id: string
+          status: string | null
+          user_id: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          author_name: string
+          content: string
+          created_at?: string | null
+          id?: string
+          status?: string | null
+          user_id: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          author_name?: string
+          content?: string
+          created_at?: string | null
+          id?: string
+          status?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -173,6 +263,33 @@ export type Database = {
           },
         ]
       }
+      radio_config: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          name: string | null
+          stream_url: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string | null
+          stream_url: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string | null
+          stream_url?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       reading_progress: {
         Row: {
           book: string
@@ -281,14 +398,42 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
+      app_role: "admin" | "moderator" | "user"
       experience_level: "iniciante" | "intermediario" | "avancado"
       highlight_color: "yellow" | "green" | "blue" | "pink" | "purple"
       reading_goal: "conhecer" | "devocional" | "estudo_profundo"
@@ -419,6 +564,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      app_role: ["admin", "moderator", "user"],
       experience_level: ["iniciante", "intermediario", "avancado"],
       highlight_color: ["yellow", "green", "blue", "pink", "purple"],
       reading_goal: ["conhecer", "devocional", "estudo_profundo"],

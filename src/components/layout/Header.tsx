@@ -28,6 +28,8 @@ export function Header() {
     { href: '/dashboard', label: 'Dashboard' },
     { href: '/bible', label: 'Bíblia' },
     { href: '/music', label: 'Músicas' },
+    { href: '/lyrics', label: 'Letras' },
+    { href: '/contacts', label: 'Contatos' },
     { href: '/tools', label: 'Ferramentas' },
   ] : [];
 

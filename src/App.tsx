@@ -1,6 +1,5 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-// App rebuild trigger
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -12,6 +11,9 @@ import Dashboard from "./pages/Dashboard";
 import Bible from "./pages/Bible";
 import Music from "./pages/Music";
 import Tools from "./pages/Tools";
+import Contacts from "./pages/Contacts";
+import Lyrics from "./pages/Lyrics";
+import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +33,9 @@ const App = () => (
             <Route path="/bible" element={<Bible />} />
             <Route path="/music" element={<Music />} />
             <Route path="/tools" element={<Tools />} />
+            <Route path="/contacts" element={<Contacts />} />
+            <Route path="/lyrics" element={<Lyrics />} />
+            <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
