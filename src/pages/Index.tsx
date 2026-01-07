@@ -6,36 +6,32 @@ import { BookOpen, Sparkles, Music, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { MessageBoard } from '@/components/MessageBoard';
 import logo from '@/assets/logo-viveras.png';
-
-const features = [
-  {
-    icon: BookOpen,
-    title: 'Bíblia Completa',
-    description: 'Leia os 66 livros com ferramentas de estudo, anotações e destaques coloridos.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Insights com IA',
-    description: 'Receba explicações contextuais e aplicações práticas para cada versículo.',
-  },
-  {
-    icon: Music,
-    title: 'Música de Adoração',
-    description: 'Ouça músicas de louvor enquanto estuda, com modo rádio automático.',
-  },
-];
-
+const features = [{
+  icon: BookOpen,
+  title: 'Bíblia Completa',
+  description: 'Leia os 66 livros com ferramentas de estudo, anotações e destaques coloridos.'
+}, {
+  icon: Sparkles,
+  title: 'Insights com IA',
+  description: 'Receba explicações contextuais e aplicações práticas para cada versículo.'
+}, {
+  icon: Music,
+  title: 'Música de Adoração',
+  description: 'Ouça músicas de louvor enquanto estuda, com modo rádio automático.'
+}];
 export default function Index() {
-  return (
-    <Layout>
+  return <Layout>
       <section className="container px-4 py-16 md:py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col items-center text-center"
-        >
-          <img src={logo} alt="Vi Verás" className="h-24 md:h-32 w-auto mb-6" />
+        <motion.div initial={{
+        opacity: 0,
+        y: 20
+      }} animate={{
+        opacity: 1,
+        y: 0
+      }} transition={{
+        duration: 0.5
+      }} className="flex flex-col items-center text-center">
+          <img alt="Vi Verás" className="h-24 md:h-32 w-auto mb-6 border shadow-sm object-contain" src="/lovable-uploads/fa8a00cf-ca00-4f06-8124-145c2c02e03d.jpg" />
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
             Estude a Bíblia de forma{' '}
             <span className="text-primary">transformadora</span>
@@ -60,13 +56,16 @@ export default function Index() {
 
       <section className="container px-4 py-16">
         <div className="grid md:grid-cols-3 gap-6">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
+          {features.map((feature, index) => <motion.div key={feature.title} initial={{
+          opacity: 0,
+          y: 20
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }} transition={{
+          duration: 0.5,
+          delay: index * 0.1
+        }}>
               <Card className="h-full hover:shadow-lg transition-shadow">
                 <CardHeader>
                   <feature.icon className="h-12 w-12 text-primary mb-4" />
@@ -78,8 +77,7 @@ export default function Index() {
                   </CardDescription>
                 </CardContent>
               </Card>
-            </motion.div>
-          ))}
+            </motion.div>)}
         </div>
       </section>
 
@@ -97,6 +95,5 @@ export default function Index() {
           <Link to="/auth?mode=register">Criar minha conta</Link>
         </Button>
       </section>
-    </Layout>
-  );
+    </Layout>;
 }
