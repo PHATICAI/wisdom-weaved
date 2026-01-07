@@ -1,11 +1,12 @@
 import { Layout } from '@/components/layout/Layout';
 import { useMusicStore, Song } from '@/store/musicStore';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, Radio, Music as MusicIcon } from 'lucide-react';
+import { Play, Pause, Radio, Music as MusicIcon, ExternalLink, Info } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
-// Músicas de exemplo - substituir pelas URLs reais do Google Drive
+// Músicas de exemplo - para funcionar com áudio real, precisamos de URLs públicas
 const sampleSongs: Song[] = [
   { id: '1', title: 'Quão Grande é o Meu Deus', artist: 'Soraya Moraes', category: 'adoracao', fileUrl: '' },
   { id: '2', title: 'Todavia Me Alegrarei', artist: 'Ministério Zoe', category: 'louvor', fileUrl: '' },
@@ -16,23 +17,29 @@ const sampleSongs: Song[] = [
 ];
 
 const categories = [
-  { id: 'adoracao', label: 'Adoração', icon: '🙏' },
-  { id: 'louvor', label: 'Louvor', icon: '🎵' },
-  { id: 'instrumental', label: 'Instrumental', icon: '🎹' },
+  { id: 'adoracao', label: 'Adoração', icon: '🙏', count: 3 },
+  { id: 'louvor', label: 'Louvor', icon: '🎵', count: 2 },
+  { id: 'instrumental', label: 'Instrumental', icon: '🎹', count: 1 },
 ];
 
 export default function Music() {
   const { currentSong, isPlaying, setCurrentSong, setIsPlaying, setQueue, toggleRadioMode, radioMode } = useMusicStore();
 
   const playSong = (song: Song) => {
+    if (!song.fileUrl) {
+      return; // Não tenta tocar se não houver URL
+    }
     setCurrentSong(song);
     setIsPlaying(true);
-    setQueue(sampleSongs);
+    setQueue(sampleSongs.filter(s => s.fileUrl));
   };
 
   const startRadio = () => {
-    const randomSong = sampleSongs[Math.floor(Math.random() * sampleSongs.length)];
-    setQueue(sampleSongs);
+    const songsWithUrl = sampleSongs.filter(s => s.fileUrl);
+    if (songsWithUrl.length === 0) return;
+    
+    const randomSong = songsWithUrl[Math.floor(Math.random() * songsWithUrl.length)];
+    setQueue(songsWithUrl);
     setCurrentSong(randomSong);
     setIsPlaying(true);
     if (!radioMode) toggleRadioMode();
@@ -46,11 +53,44 @@ export default function Music() {
             <h1 className="text-2xl md:text-3xl font-bold">Biblioteca de Músicas</h1>
             <p className="text-muted-foreground">Ouça enquanto estuda a Palavra</p>
           </div>
-          <Button onClick={startRadio} className="gap-2">
+          <Button onClick={startRadio} className="gap-2" disabled={!sampleSongs.some(s => s.fileUrl)}>
             <Radio className="h-4 w-4" />
             Modo Rádio
           </Button>
         </div>
+
+        {/* Info sobre Google Drive */}
+        <Alert className="mb-6">
+          <Info className="h-4 w-4" />
+          <AlertTitle>Sobre as músicas do Google Drive</AlertTitle>
+          <AlertDescription className="space-y-2">
+            <p>
+              O Google Drive não permite streaming direto de áudio em aplicações web devido a restrições de segurança (CORS).
+            </p>
+            <p className="text-sm">
+              <strong>Alternativas disponíveis:</strong>
+            </p>
+            <ul className="text-sm list-disc pl-4 space-y-1">
+              <li>Fazer upload das músicas para o Storage do Lovable Cloud</li>
+              <li>Usar um serviço de hospedagem de áudio (como Cloudinary ou AWS S3)</li>
+              <li>Integrar com Spotify ou YouTube Music via API</li>
+            </ul>
+            <div className="flex gap-2 mt-3">
+              <Button variant="outline" size="sm" className="gap-2" asChild>
+                <a href="https://drive.google.com/drive/folders/1x00xEQzEaA1_elR3h86cmW9dZCDyD6gX" target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="h-3 w-3" />
+                  Abrir Pasta 1
+                </a>
+              </Button>
+              <Button variant="outline" size="sm" className="gap-2" asChild>
+                <a href="https://drive.google.com/drive/folders/1QyS2UBfF63-bFNqbWqHl1H4GU6ViBtIo" target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="h-3 w-3" />
+                  Abrir Pasta 2
+                </a>
+              </Button>
+            </div>
+          </AlertDescription>
+        </Alert>
 
         <div className="grid gap-6 md:grid-cols-3 mb-8">
           {categories.map((cat) => (
@@ -73,6 +113,7 @@ export default function Music() {
         <Card>
           <CardHeader>
             <CardTitle>Todas as Músicas</CardTitle>
+            <CardDescription>Clique para reproduzir (quando disponível)</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
@@ -97,6 +138,8 @@ export default function Music() {
                     variant="ghost"
                     size="icon"
                     onClick={() => currentSong?.id === song.id ? setIsPlaying(!isPlaying) : playSong(song)}
+                    disabled={!song.fileUrl}
+                    title={!song.fileUrl ? 'URL de áudio não configurada' : 'Reproduzir'}
                   >
                     {currentSong?.id === song.id && isPlaying ? (
                       <Pause className="h-4 w-4" />
@@ -109,12 +152,6 @@ export default function Music() {
             </div>
           </CardContent>
         </Card>
-
-        <div className="mt-8 p-4 bg-muted rounded-lg">
-          <p className="text-sm text-muted-foreground text-center">
-            💡 <strong>Dica:</strong> Para adicionar suas músicas, compartilhe os arquivos MP3 da sua pasta do Google Drive e configure as URLs no sistema.
-          </p>
-        </div>
       </div>
     </Layout>
   );
